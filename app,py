@@ -1,0 +1,21 @@
+import streamlit as st
+import pandas as pd
+
+st.title("📈 趋势战法：每日操盘中心")
+
+# 模拟演示：这里是数据处理入口
+if st.button("更新每日数据"):
+    st.write("正在分析板块资金与趋势...")
+    # 这里以后会自动抓取全市场，现在先显示你的牛股作为演示
+    data = {
+        "代码": ["603773", "002636", "605299"],
+        "名称": ["沃格光电", "金安国纪", "舒华体育"],
+        "状态": ["持有(趋势中)", "已离场(破20日线)", "已离场(破20日线)"],
+        "买入建议": ["观察20日线", "观望", "观望"]
+    }
+    df = pd.DataFrame(data)
+    st.table(df)
+    
+    # 导出功能
+    csv = df.to_csv(index=False).encode('utf-8')
+    st.download_button("导出 Excel 表格", csv, "report.csv", "text/csv")
